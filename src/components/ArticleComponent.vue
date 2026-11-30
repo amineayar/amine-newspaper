@@ -1,25 +1,29 @@
-<script setup></script>
+<script setup>
+// import { computed } from 'vue'
+
+const props = defineProps(['title', 'color', 'text', 'footer'])
+
+/* const articleColor = computed(() => {
+  return `background:${props.color}`
+}) */
+</script>
 
 <template>
   <!-- article main container -->
-  <article class="article-container">
+  <article class="article-container" :style="`background:${props.color}`">
     <!-- article header -->
     <header>
-      <h1 class="title">Final del Open de Australia</h1>
+      <h1 class="title">{{ props.title }}</h1>
     </header>
     <!-- article content -->
     <main class="content">
       <div class="image">
         <img src="https://placehold.co/600x400" alt="Open Australia" />
       </div>
-      <div class="text">
-        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Provident excepturi autem quaerat
-      </div>
+      <div class="text">{{ props.text }}</div>
     </main>
     <!-- article footer -->
-    <footer>
-      <p>Lorem, ipsum dolor.</p>
-    </footer>
+    <footer>{{ props.footer }}</footer>
   </article>
 </template>
 
