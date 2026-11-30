@@ -1,16 +1,31 @@
 <script setup>
-// import { computed } from 'vue'
+import { computed } from 'vue'
 
-const props = defineProps(['title', 'color', 'text', 'footer'])
+const props = defineProps({
+  title: {
+    type: String,
+    required: true,
+  },
+  color: {
+    type: String,
+  },
+  text: {
+    type: String,
+    required: true,
+  },
+  footer: {
+    type: String,
+  },
+})
 
-/* const articleColor = computed(() => {
-  return `background:${props.color}`
-}) */
+const validColor = computed(() => {
+  return ['red', 'green', 'blue', 'yellow'].includes(props.color) ? props.color : 'green'
+})
 </script>
 
 <template>
   <!-- article main container -->
-  <article class="article-container" :style="`background:${props.color}`">
+  <article class="article-container" :style="validColor">
     <!-- article header -->
     <header>
       <h1 class="title">{{ props.title }}</h1>
