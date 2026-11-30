@@ -70,6 +70,24 @@ const articles = [
     />
     <ArticleComponent
       :title="articles[4].title"
+      :color="articles[1].color"
+      :text="articles[1].text"
+      :footer="articles[1].footer"
+    />
+    <ArticleComponent
+      :title="articles[2].title"
+      :color="articles[2].color"
+      :text="articles[2].text"
+      :footer="articles[2].footer"
+    />
+    <ArticleComponent
+      :title="articles[3].title"
+      :color="articles[3].color"
+      :text="articles[3].text"
+      :footer="articles[3].footer"
+    />
+    <ArticleComponent
+      :title="articles[4].title"
       :color="articles[4].color"
       :text="articles[4].text"
       :footer="articles[4].footer"
